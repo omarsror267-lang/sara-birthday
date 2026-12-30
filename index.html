@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#FBF5EC" />
-<meta name="description" content="A birthday letter for Sara, from the friend who calls her sister." />
-<title>Happy Birthday, Sara</title>
+<meta name="description" content="حاجة صغيرة اتعملت مخصوص لسارة، من صاحبها اللي بيعتبرها أخته." />
+<title>عيد ميلاد سعيد يا سارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
    SARA / HAPPY BIRTHDAY
@@ -504,6 +507,104 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ============================================================
+   15. عربي / RTL — النسخة العربية
+   ============================================================ */
+:root{
+  --serif:"Aref Ruqaa","Amiri","Noto Naskh Arabic","Geeza Pro",serif;
+  --sans:"Cairo","Tajawal","Noto Kufi Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --arabic:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif;
+}
+*,*::before,*::after{letter-spacing:normal !important;text-transform:none !important}
+body{font-family:var(--sans);line-height:1.9;font-weight:400}
+em,i,.hero-title .l1,.sign .name,.finale .final-sign,.strip-track span{font-style:normal}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.5}
+h2{font-size:clamp(1.65rem,4.4vw,2.5rem)}
+h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
+.eyebrow{font-size:.8rem;font-weight:700;color:var(--rose-deep)}
+.lede{line-height:1.95;max-width:54ch;font-size:.98rem}
+.hero-title{line-height:1.32;font-size:clamp(2.2rem,7.6vw,4.4rem)}
+.hero-title .l1{font-size:.5em;line-height:1.45;margin-bottom:.32em;color:var(--ink-soft)}
+.hero-title .l2{line-height:1.4}
+.hero-ar{font-size:clamp(1rem,3.4vw,1.4rem);line-height:1.9}
+.hero-sub{line-height:2;max-width:56ch}
+.gate-title{line-height:1.45;font-size:clamp(1.9rem,7vw,2.6rem)}
+.gate-sub{line-height:1.9}
+.gate-form{text-align:start}
+.field-label{font-size:.82rem;font-weight:600}
+#pass{font-family:var(--sans);font-size:1.1rem}
+.hint,.gate-msg{font-size:.86rem;line-height:1.8}
+.gate-foot{font-size:.8rem}
+.reason,.ow-btn,.coupons,.tl-stop{text-align:start}
+.letter-body{font-family:var(--arabic);font-size:clamp(1.02rem,2.7vw,1.16rem);line-height:2.15}
+.letter-body p{margin:0 0 1.05em}
+.letter-body p:first-child::first-letter{font-size:1em;float:none;color:inherit;line-height:inherit;margin:0}
+.letter-body .ar-line{font-size:1.3rem;line-height:2}
+.who,.sign .from,.ow-sig,.tl-year,.r-tap,.sf-hint,.wish-card .wc,.gift-foot,.finale .final-date,.foot .tiny{font-size:.72rem;font-weight:600}
+.r-trait,.ow-title,.tl-title,.promise h3,.coupon b,.wish-card p.wt,.ow-note p,.tl-more p{font-family:var(--arabic);line-height:1.95}
+.r-trait{font-size:1.2rem}
+.ow-note p,.tl-more p,.wish-card p.wt{font-size:1rem}
+.strip-track span{font-family:var(--arabic);font-size:1.02rem}
+.tl-hint{font-size:.76rem}
+.m-title{font-size:.64rem;font-weight:600;color:var(--ink-soft);opacity:.85}
+.m-lyric{font-family:var(--arabic);font-size:.78rem;color:var(--rose-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.m-state{font-size:.58rem}
+.m-meta{gap:.1rem}
+.music{padding:.55rem .55rem .55rem .8rem}
+.m-pulse{left:auto;right:22px}
+.hero-lyric{
+  display:inline-flex;align-items:center;gap:.6rem;margin:1.6rem auto 0;padding:.45rem 1.1rem;
+  border-radius:999px;border:1px solid rgba(194,160,106,.42);background:rgba(255,252,246,.62);
+  backdrop-filter:blur(6px);font-family:var(--arabic);font-size:clamp(.92rem,2.5vw,1.06rem);
+  color:var(--rose-ink);line-height:1.7;max-width:min(92%,30rem)}
+.hero-lyric .note{color:var(--gold-deep);font-size:1.1em;animation:notePulse 2.4s ease-in-out infinite}
+@keyframes notePulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.hero-lyric.flip .l-txt{animation:lyricFlip .55s ease both}
+@keyframes lyricFlip{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+.reason .r-front,.reason .r-back{padding:1.15rem 1.05rem}
+.coupon .cn{font-size:.62rem;font-weight:600}
+@media (max-width:640px){
+  .hero-lyric{font-size:.88rem;margin-top:1.3rem}
+  .m-vol{display:none}
+}
+/* ---------- خانة الأمنية المكتوبة ---------- */
+.wish-write{max-width:540px;margin:0 auto clamp(1.6rem,4vw,2.4rem);text-align:start;padding:1.05rem 1.15rem 1.15rem;
+  border-radius:18px;border:1px solid rgba(194,160,106,.42);background:rgba(255,252,246,.78);
+  box-shadow:var(--shadow-soft);backdrop-filter:blur(6px)}
+.ww-label{display:block;font-family:var(--arabic);font-size:1.02rem;color:var(--rose-ink);margin:0 0 .55rem}
+#wishInput{width:100%;resize:vertical;min-height:76px;border-radius:12px;border:1px solid var(--line-strong);
+  background:#FFFDF9;padding:.75rem .85rem;font-family:var(--sans);font-size:.98rem;line-height:1.95;color:var(--ink)}
+#wishInput::placeholder{color:rgba(110,90,83,.42)}
+#wishInput:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px rgba(192,129,135,.16)}
+.ww-note{font-size:.78rem;color:var(--ink-soft);margin:.6rem 0 0;line-height:1.8}
+.ww-note.saved{color:var(--rose-deep);font-weight:600}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn[disabled]:hover{transform:none}
+.cake-actions{flex-wrap:wrap;gap:.6rem}
+/* ---------- أزرار إرسال الأمنية ---------- */
+.wish-send{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.75rem}
+.wish-send[hidden]{display:none}
+.wish-send .btn{text-decoration:none}
+.wish-send-note{font-size:.74rem;color:rgba(110,90,83,.75);margin:.5rem 0 0;line-height:1.7}
+/* ---------- تظبيطات أخيرة ---------- */
+.hero-title .l1{font-size:.56em;color:var(--ink-soft);opacity:.95}
+.hero-lyric .note{font-family:var(--sans);font-size:1.15em;color:var(--gold-deep)}
+.hero-sub{font-size:clamp(.95rem,2.4vw,1.05rem);max-width:44ch}
+.env-seal,.mini-seal{font-family:var(--serif)}
+.coupon{padding-bottom:2rem}
+.coupon .cn{right:auto;left:.85rem;bottom:.6rem}
+.r-back{justify-content:center}
+.r-front{padding:1.1rem 1.05rem .95rem}
+@media (max-width:640px){
+  .reason{min-height:172px}
+  .r-trait{font-size:1.14rem}
+}
+.ow-grid{align-items:start}
+.tl-rail{align-items:start}
+.hero-title .swash{color:var(--gold);opacity:.8}
+.scroll-cue{bottom:5.6rem}
+
 </style>
 </head>
 <body class="locked">
@@ -555,22 +656,22 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
       <div class="env-glow"></div>
       <div class="env-body"></div>
       <div class="env-flap"></div>
-      <div class="env-seal">S</div>
+      <div class="env-seal">س</div>
     </div>
     <p class="arabic gate-ar" id="gateArabic">عيد ميلاد سارة</p>
-    <h1 class="gate-title">Happy Birthday,<br><em id="gateName">Sara</em></h1>
-    <p class="gate-sub">Something has been waiting in here for you. You already know the key.</p>
+    <h1 class="gate-title">عيد ميلاد سعيد،<br><em id="gateName">سارة</em></h1>
+    <p class="gate-sub">في حاجة مستنياك جوّه. إنتِ عارفة المفتاح.</p>
     <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
       <label class="field">
-        <span class="field-label">Secret passcode</span>
-        <input id="pass" name="pass" type="text" inputmode="text" placeholder="day / month"
+        <span class="field-label">الباسكود السرّي</span>
+        <input id="pass" name="pass" type="text" inputmode="text" placeholder="يوم / شهر"
                aria-describedby="hint gateMsg" autocapitalize="off" spellcheck="false" />
       </label>
-      <button class="btn btn-primary" type="submit">Open the letter</button>
-      <p class="hint" id="hint">Hint: <em>our special date.</em></p>
+      <button class="btn btn-primary" type="submit">افتحي الجواب</button>
+      <p class="hint" id="hint">تلميح: <em>التاريخ اللي بينا</em></p>
       <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
     </form>
-    <p class="gate-foot">for <span id="gateFootName">Sara</span> · from <span id="gateFromName">Omar</span></p>
+    <p class="gate-foot">لـ <span id="gateFootName">سارة</span> · من <span id="gateFromName">عمر</span></p>
   </div>
 </div>
 
@@ -589,7 +690,7 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
     <div class="hero-inner">
       <p class="arabic hero-ar" id="heroArabic"></p>
       <h1 class="hero-title">
-        <span class="l1">Happy Birthday,</span>
+        <span class="l1">عيد ميلاد سعيد،</span>
         <span class="l2" id="heroName">Sara</span>
         <svg class="swash" viewBox="0 0 220 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
           <path d="M10 8c30-6 66-6 96-2"/><path d="M210 8c-30-6-66-6-96-2"/>
@@ -597,9 +698,10 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
         </svg>
       </h1>
       <p class="hero-sub" id="heroSub"></p>
-      <div class="hero-date"><i></i><span id="heroDate">21 January</span><i></i></div>
+      <p class="hero-lyric" id="heroLyric"><svg class="note" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><use href="#i-star"/></svg><span class="l-txt"></span></p>
+      <div class="hero-date"><i></i><span id="heroDate">21 يناير</span><i></i></div>
     </div>
-    <div class="scroll-cue" aria-hidden="true"><span>scroll</span><span class="line"></span></div>
+    <div class="scroll-cue" aria-hidden="true"><span>انزلي تحت</span><span class="line"></span></div>
   </header>
 
   <!-- MARQUEE -->
@@ -611,19 +713,19 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
     <svg class="orn sprig" style="width:70px;height:70px;left:3%;top:12%;opacity:.25"><use href="#i-sprig"/></svg>
     <div class="wrap-narrow reveal">
       <div class="center">
-        <p class="eyebrow">The letter</p>
-        <h2>A letter from your brother</h2>
+        <p class="eyebrow">الجواب</p>
+        <h2>جواب من أخوك</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
       </div>
       <article class="letter-card">
         <div class="letter-top">
-          <span class="mini-seal">S</span>
-          <span class="who">written by hand, meant for you</span>
+          <span class="mini-seal">س</span>
+          <span class="who">مكتوب بإيدي، ومقصود بيه إنتِ</span>
         </div>
         <div class="letter-body" id="letterBody"></div>
         <div class="sign">
           <div>
-            <div class="from">always in your corner,</div>
+            <div class="from">دايمًا في ضهرك،</div>
             <div class="name" id="signName">Omar</div>
           </div>
           <span class="date-mini" id="signDate">21 · 01</span>
@@ -637,10 +739,10 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
     <svg class="orn rose spin-slow" style="width:150px;height:150px;right:-40px;bottom:4%;opacity:.14"><use href="#i-rose"/></svg>
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">Why sister</p>
-        <h2>Reasons you're not just a friend</h2>
+        <p class="eyebrow">ليه أخت</p>
+        <h2>أسباب إنك مش مجرد صاحبة</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">Tap each card. Every one of these is something I'd say out loud if I were braver in person.</p>
+        <p class="lede">دوسي على كل كارت. كل واحدة فيهم حاجة كنت بقولها بصوت عالي لو كنت أشجع وأنا قدامك.</p>
       </div>
       <div class="reasons" id="reasonsGrid"></div>
     </div>
@@ -651,10 +753,10 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
     <svg class="orn orn-hide-sm" style="width:100px;height:150px;left:-14px;top:1%;opacity:.14"><use href="#i-lantern"/></svg>
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">Open when</p>
-        <h2>Eight letters for the days you need one</h2>
+        <p class="eyebrow">افتحي لما</p>
+        <h2>تمانية جوابات للأيام اللي محتاجة واحد</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">Don't open them all at once. Keep one for a day that's heavier than it should be.</p>
+        <p class="lede">متفتحيهاش كلها مرة واحدة. سيبي واحدة ليوم تقيل أكتر من اللازم.</p>
       </div>
       <div class="ow-grid" id="owGrid"></div>
     </div>
@@ -664,14 +766,14 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   <section class="section" id="timeline">
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">The map of us</p>
-        <h2>A few stops on the way here</h2>
+        <p class="eyebrow">خريطة الحكاية</p>
+        <h2>محطات على الطريق</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">No photos needed. These are the moments I kept.</p>
+        <p class="lede">مفيش صور هنا. دي اللحظات اللي أنا حفظتها.</p>
       </div>
       <div class="timeline reveal d1">
         <div class="tl-rail" id="tlRail"></div>
-        <p class="tl-hint">tap a stop <span aria-hidden="true">→</span></p>
+        <p class="tl-hint">دوسي على محطة <span aria-hidden="true">←</span></p>
       </div>
     </div>
   </section>
@@ -680,23 +782,23 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   <section class="section wish-section" id="wishes">
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">Your sky</p>
-        <h2>Eight wishes, one for each star</h2>
+        <p class="eyebrow">سماك</p>
+        <h2>تمانية أمنيات، نجمة لكل أمنية</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">Tap a star and take the wish inside it. They're all yours.</p>
+        <p class="lede">دوسي على نجمة وخدي الأمنية اللي جواها. كلها ليكي.</p>
       </div>
       <div class="starfield reveal d1" id="starfield">
-        <span class="sf-count" id="sfCount">0 / 8 opened</span>
+        <span class="sf-count" id="sfCount">0 من 8</span>
         <svg class="sf-moon" viewBox="0 0 48 48" aria-hidden="true">
           <defs><mask id="moonMask"><rect width="48" height="48" fill="#000"/><circle cx="23" cy="24" r="17" fill="#fff"/><circle cx="31.5" cy="18.5" r="14" fill="#000"/></mask></defs>
           <circle cx="23" cy="24" r="17" fill="#F1D9A4" mask="url(#moonMask)"/>
         </svg>
         <div class="wish-card" id="wishCard" role="dialog" aria-modal="false" aria-live="polite">
-          <p class="wk" id="wishKicker">Wish one</p>
+          <p class="wk" id="wishKicker">أمنية 1</p>
           <p class="wt" id="wishText"></p>
-          <p class="wc" id="wishClose">tap the star again to close</p>
+          <p class="wc" id="wishClose">دوسي على النجمة تاني تقفليها</p>
         </div>
-        <p class="sf-hint" id="sfHint">tap a star</p>
+        <p class="sf-hint" id="sfHint">دوسي على نجمة</p>
       </div>
     </div>
   </section>
@@ -705,10 +807,10 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   <section class="section" id="promises">
     <div class="wrap">
       <div class="center reveal">
-        <p class="eyebrow">My side of it</p>
-        <h2>Three promises, no expiry</h2>
+        <p class="eyebrow">ناحيتي أنا</p>
+        <h2>تلات وعود، من غير تاريخ صلاحية</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">You didn't ask for these. I'm making them anyway.</p>
+        <p class="lede">إنتِ مطلبتِش الوعود دي. أنا بعملها برضه.</p>
       </div>
       <div class="promises" id="promisesGrid"></div>
     </div>
@@ -718,10 +820,22 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   <section class="section cake-section" id="cake">
     <div class="wrap-narrow center">
       <div class="reveal">
-        <p class="eyebrow">Make a wish</p>
-        <h2>One candle, one wish</h2>
+        <p class="eyebrow">اطلبي أمنية</p>
+        <h2>شمعاية واحدة، وأمنية واحدة</h2>
         <div class="rule"><svg><use href="#i-star"/></svg></div>
-        <p class="lede">Close your eyes, think of the thing you want most, then blow.</p>
+        <p class="lede">اقفلي عينيكي، فكري في اللي نفسك فيه أكتر، وبعدين اطفي.</p>
+      </div>
+      <div class="wish-write reveal d1">
+        <label class="ww-label" for="wishInput" id="wishLabel">اكتبي أمنيتك هنا…</label>
+        <textarea id="wishInput" rows="3" maxlength="260" placeholder="أنا نفسي في…"
+                  aria-describedby="wishNote"></textarea>
+        <p class="ww-note" id="wishNote" role="status" aria-live="polite">اكتبي أمنيتك الأول، وبعدها الشمعاية تستنى منك.</p>
+        <div class="wish-send" id="wishSend" hidden>
+          <a class="btn btn-primary btn-sm" id="waBtn" href="#" target="_blank" rel="noopener">ابعتيها لعمر على واتساب</a>
+          <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">انسخيها</button>
+        </div>
+        <p class="ww-note wish-send-note" id="sendNote">الزرار ده اختياري: لو دُستِ عليه بيفتح واتساب برسالة جاهزة، ولو مسّتِش مفيش حاجة بتتبعت. أمنيتك بتفضل على جهازك.</p>
+        <p class="ww-note" id="copyNote" role="status" aria-live="polite"></p>
       </div>
       <div class="cake-scene reveal d1">
         <div class="cake" id="cakeEl">
@@ -739,15 +853,15 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
         </div>
       </div>
       <div class="cake-actions reveal d2">
-        <button class="btn btn-primary" id="blowBtn" type="button">Blow out the candle</button>
-        <button class="btn btn-ghost" id="micBtn" type="button">Use my mic instead</button>
+        <button class="btn btn-primary" id="blowBtn" type="button">اطفي الشمعاية</button>
+        <button class="btn btn-ghost" id="micBtn" type="button">استخدمي المايك بدلها</button>
       </div>
       <p class="mic-note" id="micNote" role="status" aria-live="polite"></p>
 
       <div class="gift" id="gift" aria-hidden="true">
         <div class="gift-clip">
           <div class="gift-card">
-            <p class="gift-kicker" id="giftKicker">the hidden part</p>
+            <p class="gift-kicker" id="giftKicker">الجزء المخبّي</p>
             <h3 class="gift-title" id="giftTitle"></h3>
             <div class="coupons" id="coupons"></div>
             <p class="gift-foot" id="giftFoot"></p>
@@ -763,41 +877,42 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
   <section class="finale" id="finale">
     <div id="lanterns" aria-hidden="true"></div>
     <div class="finale-inner">
-      <p class="eyebrow">One last thing</p>
-      <h2>Happy Birthday,<br><em id="finalName">Sara</em></h2>
+      <p class="eyebrow">حاجة أخيرة</p>
+      <h2>عيد ميلاد سعيد،<br><em id="finalName">سارة</em></h2>
       <p class="arabic final-ar" id="finalArabic"></p>
       <p class="final-line" id="finalLine"></p>
       <p class="final-sign" id="finalSign"></p>
-      <p class="final-date" id="finalDate">21 · 01 · from your brother</p>
-      <button class="replay" id="replayBtn" type="button"><svg width="14" height="14"><use href="#i-star"/></svg> throw the confetti again</button>
+      <p class="final-date" id="finalDate">21 · 01 · من أخوك</p>
+      <button class="replay" id="replayBtn" type="button"><svg width="14" height="14"><use href="#i-star"/></svg> ارمي الكونفيتي تاني</button>
     </div>
   </section>
 
   <footer class="foot">
     <p id="footLine"></p>
-    <p class="tiny"><span id="dateShort2">21 · 01</span> · for <span id="footName">Sara</span></p>
+    <p class="tiny"><span id="dateShort2">21 · 01</span> · لـ <span id="footName">سارة</span></p>
   </footer>
 </div>
 
 <!-- ============================ MUSIC ============================ -->
-<div class="music" id="music" role="region" aria-label="Music player" aria-hidden="true">
+<div class="music" id="music" role="region" aria-label="مشغّل الموسيقى" aria-hidden="true">
   <span class="m-pulse" aria-hidden="true"></span>
-  <button class="m-play" id="mPlay" type="button" aria-label="Play or pause music" aria-pressed="false">
+  <button class="m-play" id="mPlay" type="button" aria-label="تشغيل أو إيقاف الموسيقى" aria-pressed="false">
     <svg id="mPlayIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></svg>
   </button>
   <span class="m-meta">
-    <span class="m-title" id="mTitle">Happy Birthday, Sara</span>
-    <span class="m-state" id="mState">ready</span>
+    <span class="m-title" id="mTitle">أخويا اللي اختارته</span>
+    <span class="m-lyric" id="mLyric"></span>
+    <span class="m-state" id="mState">جاهزة</span>
   </span>
-  <button class="m-mute" id="mMute" type="button" aria-label="Mute" aria-pressed="false">
+  <button class="m-mute" id="mMute" type="button" aria-label="كتم" aria-pressed="false">
     <svg id="mMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg>
   </button>
-  <input class="m-vol" id="mVol" type="range" min="0" max="100" value="70" aria-label="Volume" />
+  <input class="m-vol" id="mVol" type="range" min="0" max="100" value="70" aria-label="الصوت" />
 </div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="floaters" aria-hidden="true"></div>
-<noscript><p style="padding:2rem;text-align:center;font-family:Georgia,serif">This surprise needs JavaScript turned on. Open it in a normal browser and it will work.</p></noscript>
+<noscript><p style="padding:2rem;text-align:center;font-family:Tahoma,sans-serif;line-height:2">المفاجأة دي محتاجة الجافاسكريبت شغّال. افتحيها من متصفح عادي وهتشتغل.</p></noscript>
 
 <script>
 /* ================================================================
@@ -806,146 +921,198 @@ h3{font-size:clamp(1.2rem,2.6vw,1.5rem)}
    ================================================================ */
 const CONFIG = {
 
-  name: "Sara",
-  from: "Omar",
-  date: { long: "21 January", short: "21 · 01" },
+  name: "سارة",
+  from: "عمر",
+  date: { long: "21 يناير", short: "21 · 01" },
 
-  /* the gate */
+  /* البوابة */
   passcode: {
     answer: "21/1",
-    hint: "our special date",
+    hint: "التاريخ اللي بينا",
     accepted: ["21/1", "01/21", "21-1", "21/01", "1/21", "21.01", "01-21", "1-21"],
-    wrongMsg: "Not quite. That's not our date. Try again.",
-    hintAfterMisses: "Two tries in. It's a day and a month. Try it like 21/1.",
-    successMsg: "That's it. Come in."
+    wrongMsg: "لأ، مش هو. ده مش تاريخنا. جرّبي تاني.",
+    hintAfterMisses: "محاولتين وخلاص… التاريخ يوم وشهر. جرّبيها كده: 21/1",
+    successMsg: "أيوه كده. اتفضلي يا سارة."
   },
 
-  /* music: drop an mp3 at assets/sara-birthday-song.mp3 and it plays instead
-     of the oriental tune. Either way, it starts on its own after the gate. */
+  /* الأغنية: لو حطيت ملف mp3 في assets/sara-birthday-song.mp3 بياخد الأولوية.
+     لو مفيش ملف، المتصفح بيعزف لحن شرقي هادي + الكلمات بتتغيّر معاه. */
   song: {
     url: "./assets/sara-birthday-song.mp3",
-    title: "سنة حلوة يا سارة",
-    volume: 0.7
+    title: "أخويا اللي اختارته",
+    volume: 0.7,
+    lyricEvery: 2400
   },
 
-  /* small arabic touches */
+  /* كلمات الأغنية — سطر واحد بيظهر في المرة، بيتغيّر مع اللحن */
+  lyrics: [
+    "مش أخويا في الدم… بس اختارني الزمن",
+    "صاحب بقى سند، والدنيا عرفت",
+    "لو ضاقت عليكِ، أنا الباب اللي مفتوح",
+    "ولو ضحكتك غابت، أنا اللي هجيبها",
+    "سهرنا وحكينا، وكل سرّ في بير",
+    "إيدك في إيدي، والباقي يهون",
+    "مش أخويا في الدم… بس أخويا في الوقفة",
+    "كل سنة وإنتِ طيبة يا أختي اللي اخترتها"
+  ],
+
+  /* نصوص الواجهة كلها */
+  ui: {
+    docTitle: "عيد ميلاد سعيد يا سارة",
+    hintPrefix: "تلميح: ",
+    reasonAria: "سبب رقم ",
+    rTap: "دوسي تفتحي",
+    owKicker: "افتحي لما",
+    owSig: "من أخوك،",
+    wishKicker: "أمنية",
+    wishCount: function (n, total) { return "اتفتح " + n + " من " + total; },
+    wishAll: function (n) { return "كل الأمنيات اتفتحت ✦"; },
+    couponNum: "رقم",
+    blowBtn: "اطفي الشمعاية",
+    wishFirst: "اكتبي أمنيتك الأول",
+    wishLabel: "اكتبي أمنيتك هنا…",
+    wishPlaceholder: "أنا نفسي في…",
+    wishHint: "اكتبي أمنيتك الأول، وبعدها الشمعاية تستنى منك.",
+    wishSaved: "أمنيتك محفوظة على جهازك، وترجعي تلاقيها كل مرة تفتحي الصفحة.",
+    sendWish: "ابعتيها لعمر على واتساب",
+    copyWish: "انسخيها",
+    sendNote: "الزرار ده اختياري: لو دُستِ عليه بيفتح واتساب برسالة جاهزة، ولو مسّتِش مفيش حاجة بتتبعت. أمنيتك بتفضل على جهازك.",
+    waIntro: "أمنية عيد ميلادي يا عمر: ",
+    copied: "اتنسخت. ابعتيها في أي مكان تحبي.",
+    copyFail: "مقدرتش أنسخها. اختاري الكلام بإيدك وانسخيه.",
+    micWish: "أمنية اتحققت. خليها في سرّك.",
+    micNo: "المتصفح ده مش بيسمح بالمايك. استخدمي الزرار.",
+    micListen: "سامعك… خدي نفس واطفي.",
+    micAgain: "مسِمتش حاجة. جرّبي تاني، أو استخدمي الزرار.",
+    micBlocked: "المايك محتاج اللينك المنشور وموافقتك. استخدمي الزرار.",
+    finalDateSuffix: " · من أخوك",
+    audioOff: "الصوت مش متاح",
+    tuneName: "لحن عيد ميلاد شرقي",
+    tapAgain: "دوسي تاني",
+    playing: "شغّالة",
+    paused: "متوقفة",
+    mute: "كتم",
+    unmute: "إلغاء الكتم"
+  },
+
+  /* عناوين عربية صغيرة */
   arabic: {
-    name: "سارة",
-    hero: "كل سنة وأنتِ طيبة يا سارة",
-    letter: "كل سنة وأنتِ طيبة يا أحلى أخت",
-    finale: "كل سنة وأنتِ طيبة يا سارة"
+    gate: "عيد ميلاد سارة",
+    hero: "كل سنة وإنتِ طيبة يا سارة",
+    letter: "كل سنة وإنتِ طيبة يا أحلى أخت",
+    finale: "كل سنة وإنتِ طيبة يا سارة"
   },
 
   hero: {
-    sub: "To the friend who quietly turned into family. The one who never once made me feel like a guest in her life."
+    sub: "للصاحبة اللي بقت أهل. اللي معاها مفيش غربة."
   },
 
-  /* the letter — each string is a paragraph. <em> is allowed. */
+  /* الجواب — كل سطر فقرة. الـ em مسموح. */
   letter: [
-    "I've started this letter about nine times and deleted it every time, because there's no smooth way to say the thing I actually mean. So here it is plainly: you are my sister. Not by blood, not by paperwork. By every ordinary day of the last few years that you chose to stay.",
-    "People talk about family like it's something you're handed at birth. You're my proof that it can be built. Two people who owed each other nothing, deciding, again and again, to keep showing up.",
-    "Thank you for the loyalty. You've stood beside me in seasons where I wasn't easy to stand beside, and not once did you make me feel like a favour you were doing. You never asked me to explain myself to earn your presence. That is rarer than people think.",
-    "Thank you for the laughing. The kind where we can't breathe, can't talk, and somebody in the next room asks if we're okay. Those are the minutes I keep when a day goes badly.",
-    "Thank you for the late nights. For the 2 a.m. talks where nothing gets solved and everything gets said. For the secrets that never moved anywhere else. Those are the hours nobody sees and I never forget.",
-    "And mostly, thank you for your strength. I've watched you carry things nobody saw you carry, and still show up for everyone else with your whole heart. On the days you can't see it, borrow my eyes for a minute. You are the strongest person I know.",
-    "So today isn't only your birthday for me. It's the day the world got the person who made my life bigger, funnier and a lot less lonely. I hope this year is gentle with you, and loud with all the good kind of noise.",
-    "Happy birthday, <em>Sara</em>. Same seat at the table, same promise, every year."
+    "بدأت الجواب ده تسع مرات ومسحته في كل مرة، لأن مفيش طريقة سهلة أقول بيها اللي جوايا. فخلّيني أقولها على المكشوف: إنتِ أختي. مش بالدم، ولا بورقة رسمية. بس بكل يوم عادي من سنين عدّت وإنتِ اخترتي تفضلي.",
+    "الناس بتتكلم عن العيلة كإنها حاجة بتتولد معاك. إنتِ دليلي إنها بتتبني. اتنين مكانوش مدينين لبعض بحاجة، وكل يوم بيقولوا تاني: إحنا هنا.",
+    "شكرًا على الوفاء. وقفتِ جنبي في أيام أنا نفسي مكنتش سهل أقف جنبها، وعمرك ما خليتِيني أحس إني جميلك. عمرك ما طلبتِ مني أشرح نفسي عشان أستحق مكاني. ده مش موجود كتير.",
+    "شكرًا على الضحك. الضحك اللي بنبقى فيه مش قادرين نتكلم ولا نتنفس، وحد من الأوضة التانية يسأل: إنتوا كويسين؟ الدقايق دي هي اللي بحتفظ بيها لما اليوم يبقى وحش.",
+    "شكرًا على السهر. على الكلام بعد نص الليل اللي مبيحلش حاجة وبيقول كل حاجة. على الأسرار اللي عمرها ما طلعت من البيت. دي ساعات محدش شايفها، وأنا مش بنساها.",
+    "وأكتر من كل ده، شكرًا على قوتك. شفتك شايلة حاجات محدش شافها، وبرضه بتقفي لكل الناس بقلبك كله. في الأيام اللي مش شايفة فيها نفسك، استلفي عينيّ دقيقة. إنتِ أقوى واحدة أعرفها.",
+    "فالنهارده مش عيد ميلادك بس. ده يوم الدنيا جابت فيه اللي وسّعت حياتي، وضحّكتها، وقلّلت وحشتها كتير. يا رب السنة دي تكون رقيقة معاك، ومليانة دوشة حلوة.",
+    "كل سنة وإنتِ طيبة يا <em>سارة</em>. نفس المكان على الترابيزة، ونفس الوعد، كل سنة."
   ],
 
-  /* the strip under the hero */
+  /* الشريط المتحرك تحت الهيرو */
   littleThings: [
-    "the 2 a.m. calls", "your laugh in the middle of a sentence", "inside jokes nobody else gets",
-    "the food we fought over", "borrowed hoodies never returned", "the advice I didn't ask for but needed",
-    "your voice when you say my name wrong", "the plans we cancelled and remade", "one look across the room",
-    "your stubbornness", "the way you defend me when I'm not there", "the quiet after the venting"
+    "مكالمات بعد نص الليل", "ضحكتك في نص الكلام", "نكت محدش غيرنا فاهمها",
+    "الأكل اللي اتخانقنا عليه", "الهودي اللي مش رجع", "نصايح مطلبتهاش وكانت محتاجها",
+    "صوتك وإنتِ بتندهي اسمي غلط", "خطط لغيناها ورجعناها", "نظرة واحدة من آخر الأوضة",
+    "عنادك", "إزاي بتدافعي عني وأنا مش موجود", "السكوت اللي بعد ما تفضفضي"
   ],
 
-  /* reasons — flip cards */
+  /* كروت الأسباب */
   reasons: [
-    { trait: "Loyal to the bone", line: "You've never once made me audition for a place in your life. It's just there, every day, no conditions, no invoices." },
-    { trait: "The laugh that fixes days", line: "You laugh with your whole body and it makes everyone in the room a little braver." },
-    { trait: "The 2 a.m. listener", line: "You answer. Every time. Even on the nights you were the one who needed sleep." },
-    { trait: "Quietly the strongest", line: "You carry heavy things without turning them into weapons. You don't even notice you do it." },
-    { trait: "Home in human form", line: "Some people are places. You're the one I keep coming back to, however long I've been away." },
-    { trait: "Zero judgement", line: "I've told you my worst and you handed it back with kindness instead of a receipt." },
-    { trait: "Fiercely protective", line: "You'd fight a whole room for the people you care about, and you'd never mention it afterwards." },
-    { trait: "The one who shows up", line: "Not with speeches. With presence. You arrive, and somehow the day becomes survivable." }
+    { trait: "وفية لآخر نفس", line: "عمرك ما خليتِيني أقدّم طلب عشان يبقى ليّا مكان في حياتك. المكان موجود، كل يوم، من غير شروط ولا فواتير." },
+    { trait: "ضحكة بتصلّح اليوم", line: "بتضحكي بجسمك كله، وكل اللي في الأوضة بيبقى شوية أشجع بسببك." },
+    { trait: "اللي بتسمع بعد نص الليل", line: "بتردي. كل مرة. حتى في الليالي اللي إنتِ اللي محتاجة تنامي فيها." },
+    { trait: "أقوى من غير ما تحس", line: "شايلة الحِمل التقيل من غير ما تحوّليه لسلاح. ومش واخدة بالك إنك بتعملي كده." },
+    { trait: "بيت على هيئة إنسان", line: "في ناس بتبقى مكان. وإنتِ المكان اللي برجع له، مهما غبت." },
+    { trait: "من غير أي حكم", line: "حكيتلك أسوأ حاجة فيّ، ورجّعتيها لي بطيبة بدل ما تحاسبيني." },
+    { trait: "أسد في الدفاع", line: "كنتِ هتخانقي أوضة كاملة عشان اللي بتحبيهم، وعمرك ما ذكرتِها بعدها." },
+    { trait: "اللي بتحضر", line: "مش بكلام. بحضور. بتوصلِ، واليوم بيبقى محتمل من غير ما تعرفي إزاي." }
   ],
 
-  /* open when — envelopes */
+  /* جوابات «افتحي لما» */
   openWhen: [
-    { title: "you need a laugh",
-      note: "Remember the night we tried to cook and set off the smoke alarm? You laughed so hard you dropped the pan, and we ate cereal on the kitchen floor at midnight. That's the whole friendship in one night. If today is heavy, come find me. I'll be the cereal." },
-    { title: "you doubt yourself",
-      note: "You have survived one hundred percent of the days you were sure you couldn't. You're not behind, you're not too much, and you are not the problem. You're just tired. Rest, then go be brilliant again. I'll be here holding the ladder." },
-    { title: "for your birthday wish",
-      note: "My wish for you: a year that feels like a deep breath. Work that respects you, people who choose you out loud, and at least one trip we plan and actually take. And if the year gets loud, call me. I answer." },
-    { title: "you miss our late-night talks",
-      note: "It's 2 a.m. somewhere and I'm awake. Whatever you were about to type and delete, send it. No context needed, no explanation, no 'sorry for bothering you'. You have never once been a bother. You're the call I always pick up." },
-    { title: "you forget how strong you are",
-      note: "Count the things you were certain you couldn't do that you did anyway. That list is long and it isn't finished. Strength isn't never breaking. It's you, every single time, putting yourself back together and still being kind to people." },
-    { title: "for our next adventure",
-      note: "Soon: a car, a bad playlist we both defend, and no plan past lunch. I'm claiming the window seat and the aux cord. Pack light. We're going somewhere that makes a good story." },
-    { title: "you feel alone in a full room",
-      note: "You're allowed to feel like that, and you're allowed to say it out loud to me without softening it. One message. I'll be the person who answers with something stupid and warm, and the room gets smaller." },
-    { title: "you need to hear you're not too much",
-      note: "You are not too much. You're the right amount of everything, for the right people. Anyone who made you feel like you take up too much space was standing in the wrong room. I'm the room. Come in." }
+    { title: "لما تكوني محتاجة تضحكي",
+      note: "فاكرة الليلة اللي حاولنا نطبخ وفجّرنا جهاز الإنذار؟ ضحكتِ لدرجة إنك وقعتِ الحلة، وقعدنا ناكل كورن فليكس على أرضية المطبخ بعد نص الليل. الحكاية كلها في ليلة واحدة. لو النهارده تقيل، تعاليلي. أنا الكورن فليكس." },
+    { title: "لما تشكّي في نفسك",
+      note: "إنتِ عدّيتي مية في المية من الأيام اللي كنتِ متأكدة إنك مش هتقدري عليها. مش متأخرة، ومش كتير، ومش إنتِ المشكلة. إنتِ بس تعبانة. ارتاحي، وبعدين ارجعي تلمعي. أنا هنا ماسك السلم." },
+    { title: "لأمنية عيد ميلادك",
+      note: "أمنيتي ليكي: سنة تاخدي فيها نفس عميق. شغل يحترمك، وناس تختارك بصوت عالي، ورحلة واحدة على الأقل نخطط لها ونروحها بجد. ولو السنة بقت دوشة، كلميني. أنا برد." },
+    { title: "لما وحشتك سهرتنا",
+      note: "الساعة اتنين الصبح في حتة في الدنيا وأنا صاحي. أي حاجة كنتِ هتكتبيها وتمسحيها، ابعتيها. مفيش داعي لمقدمة ولا شرح ولا «آسفة إني بزعجك». عمرك ما كنتِ زعجة. إنتِ المكالمة اللي بعمرها برد." },
+    { title: "لما تنسي إنك قوية",
+      note: "عُدّي الحاجات اللي كنتِ متأكدة إنك مش هتعمليها وعملتِيها. القايمة طويلة ولسه مخلصتش. القوة مش إنك متتكسريش أبدًا. القوة إنك كل مرة ترجّعي نفسك، وتبقى لسه طيبة مع الناس." },
+    { title: "للمغامرة الجاية",
+      note: "قريب: عربية، وبلاي ليست وحشة هنختلف عليها الاتنين، ومن غير خطة بعد الغدا. أنا واخد الكرسي اللي جنب الشباك ووصلة الصوت. سافري خفيف. رايحين مكان يستحق حكاية." },
+    { title: "لما تحسي إنك لوحدك وسط ناس",
+      note: "مسموح تحسي كده، ومسموح تقوليها لي بصوت عالي من غير ما تخففيها. رسالة واحدة. وأنا اللي هرد بحاجة سخيفة ودافية، والأوضة تصغر." },
+    { title: "لما تكوني محتاجة تسمعي إنك مش كتير",
+      note: "إنتِ مش كتير. إنتِ المقدار الصح، للناس الصح. أي حد خلاكِ تحسي إنك واخدة مساحة أكبر من حقك كان واقف في الأوضة الغلط. أنا الأوضة. اتفضلي." }
   ],
 
-  /* map of years — tap a stop */
+  /* خريطة السنين */
   timeline: [
-    { year: "the beginning", title: "We met by accident", line: "Two people who had no reason to talk, talking until it got late.",
-      more: "I don't remember the exact day, which annoys me. I remember it was easy. I remember thinking, this one isn't going anywhere, and being right about that." },
-    { year: "year one", title: "The inside jokes", line: "Half a language nobody else speaks, built in a few months.",
-      more: "Somewhere in the first year we stopped being polite with each other. That's the point where it became real: the version of me that's tired and unfunny got to show up too." },
-    { year: "the long year", title: "The one that tested us", line: "We disagreed. We went quiet. We came back.",
-      more: "That year taught me the difference between people who show up when it's easy and people who show up when it's work. You did the work. I noticed." },
-    { year: "the summer", title: "Bad plans, good days", line: "No money, no plan, too much heat, the best time.",
-      more: "The whole summer cost nothing and I still remember every pointless hour of it. That's the trick of you: you make ordinary time worth keeping." },
-    { year: "the quiet year", title: "You carried it alone", line: "You were going through something and still asked how I was.",
-      more: "I found out later how much you were holding. That's the part that gets me: you never used your hard year as a reason to stop being kind to people." },
-    { year: "now", title: "Still here, still family", line: "No blood, no contract, no expiry date.",
-      more: "People drift. We didn't. That's not luck, that's both of us deciding it. And I'll keep deciding it." }
+    { year: "البداية", title: "اتقابلنا بالصدفة", line: "اتنين ملهمش سبب يتكلموا، وفضلوا يتكلموا لحد ما الوقت اتأخر.",
+      more: "مش فاكر اليوم بالظبط، وده بيضايقني. فاكر إنه كان سهل. فاكر إني قلت لنفسي: دي مش هتمشي، وطلعت صح." },
+    { year: "أول سنة", title: "النكت اللي محدش فاهمها", line: "نص لغة محدش غيرنا بيتكلمها، اتبنت في كام شهر.",
+      more: "في مكان ما في السنة الأولى بطّلنا نجامِل بعض. هنا بقت حقيقية: النسخة مني اللي تعبانة ومش مضحكة بقى لها مكان تظهر فيه." },
+    { year: "السنة التقيلة", title: "اللي اختبرتنا", line: "اختلفنا. سكتنا. ورجعنا.",
+      more: "السنة دي علمتني الفرق بين ناس بتحضر لما الدنيا سهلة، وناس بتحضر لما الموضوع بيتعب. إنتِ عملتِ اللي عليكِ. وأنا لاحظت." },
+    { year: "الصيف", title: "خطط وحشة وأيام حلوة", line: "مفيش فلوس، مفيش خطة، حرّ زيادة، وأحلى وقت.",
+      more: "الصيف كله ماكلّفش حاجة، وأنا فاكر كل ساعة فاضية فيه. دي حرفتك: بتخلي الوقت العادي يستحق إنه يتفكر." },
+    { year: "السنة الهادية", title: "شيلتيها لوحدك", line: "كنتِ عداية بحاجة، ولسه بتسألي: إنتَ عامل إيه؟",
+      more: "عرفت بعدين إنتِ كنتِ شايلة قد إيه. دي الحتة اللي بتوّجعني: عمرك ما استخدمتِ سنتك الصعبة كسبب إنك تبطلي تكوني طيبة مع الناس." },
+    { year: "دلوقتي", title: "لسه هنا، لسه أهل", line: "مفيش دم، مفيش عقد، مفيش تاريخ انتهاء.",
+      more: "الناس بتتباعد. إحنا لأ. ده مش حظ، ده إحنا الاتنين قررناه. وأنا هفضل أقرره." }
   ],
 
-  /* wishes — one per star */
+  /* الأمنيات */
   wishes: [
-    "A year that feels like a deep breath, not a race.",
-    "People who choose you out loud, every day.",
-    "Work that respects you and leaves you something at the end of the day.",
-    "At least one trip we plan and actually take.",
-    "Nights where you sleep properly and wake up rested.",
-    "The confidence to say no without explaining yourself.",
-    "Someone in every hard moment who makes it feel survivable.",
-    "One thing this year that you'll want to talk about forever."
+    "سنة تاخدي فيها نفس عميق، مش سباق.",
+    "ناس تختارك بصوت عالي، كل يوم.",
+    "شغل يحترمك، ويسيبلك حاجة في آخر اليوم.",
+    "رحلة واحدة على الأقل نخطط لها ونروحها بجد.",
+    "ليالي تنامي فيها صح وتصحي مرتاحة.",
+    "جرأة إنك تقولي «لأ» من غير ما تشرحي.",
+    "حد في كل لحظة صعبة يخليها محتملة.",
+    "حاجة في السنة دي هتفضلي تحكي عنها العمر كله."
   ],
 
-  /* promises */
+  /* الوعود */
   promises: [
-    { title: "I answer", line: "Whatever hour, whatever mood, whatever I'm doing. You don't need a good reason and you never need an apology first." },
-    { title: "I tell you the truth", line: "Warmly, and without letting you walk into something blind. You get the honest version, always, even when it's not what you want to hear." },
-    { title: "You never have to audition", line: "Nothing to prove, nothing to earn, no version of you I need you to be. Just show up as you are and stay as long as you like." }
+    { title: "أنا برد", line: "أي ساعة، أي مزاج، وأنا في أي حاجة. مش محتاجة سبب حلو، وعمرك مش محتاجة تعتذري الأول." },
+    { title: "أقولك الحقيقة", line: "بطيبة، ومن غير ما أسيبك تدخلي حاجة وإنتِ مغمّضة. بتاخدي النسخة الصادقة، دايمًا، حتى لو مش اللي بتحبي تسمعيه." },
+    { title: "مش محتاجة تقدّمي", line: "مفيش حاجة تثبتيها، ومفيش حاجة تستحقيها، ومفيش نسخة منك محتاج إنك تكونيها. اظهري زي ما إنتِ، واقعدي قد ما تحبي." }
   ],
 
-  /* the hidden part, after the candle */
+  /* الجزء المخبّي بعد الشمعاية */
   gift: {
-    kicker: "the hidden part",
-    title: "A card with no expiry date",
+    kicker: "الجزء المخبّي",
+    title: "كارت من غير تاريخ انتهاء",
     coupons: [
-      { name: "One late-night call", detail: "No questions asked, no 'sorry for calling late'. I pick up." },
-      { name: "One road trip, your choice", detail: "I drive, you pick the music. I'll even let you pick badly." },
-      { name: "One 'I'm not okay'", detail: "Said in two words, and I show up without needing the story." },
-      { name: "One whole year of pride", detail: "Me, being annoyingly proud of you. Non-negotiable, unlimited." }
+      { name: "يوم كامل على مزاجك", detail: "من الصبح لآخر اليوم، إنتِ اللي تختاري، وأنا اللي أنفّذ من غير نقاش." },
+      { name: "مشوار بالعربية، إنتِ تختاري", detail: "أنا أسوق، وإنتِ تختاري المزيكا. وهسيبك تختاري وحش كمان." },
+      { name: "«أنا مش كويسة» مرة واحدة", detail: "كلمتين، وأنا باجي من غير ما أعرف الحكاية." },
+      { name: "سنة كاملة فخر", detail: "أنا، وإني أكون فخور بيكي لدرجة مزعجة. مفيش نقاش، ومفيش حد." }
     ],
-    foot: "valid forever · no expiry · no conditions"
+    foot: "ساري للأبد · من غير شروط · من غير استثناءات"
   },
 
   finale: {
-    line: "Whoever you were before I met you, and whoever you become next, you'll always have a brother in this corner of the world. Happy birthday, Sara.",
-    sign: "always, Omar"
+    line: "إنتِ من الناس اللي بتدخل الأوضة فتخفّ. بتضحكي بصوت عالي، وبتسمعي أكتر من ما بتتكلمي، وبتفتكري تفاصيل محدش غيرك فاكرها. عندك قوة هادية، وطبع صعب حد يزعله، وقلب واسع أكتر من اللازم. الناس اللي بيعرفوكي بيبقوا أحسن شوية، وأنا واحد منهم.",
+    sign: "دايمًا، عمر"
   },
 
-  footerLine: "Made for you, with a lot of warmth and a little too much confetti."
+  footerLine: "اتعمل مخصوص ليكي، بدفا كتير وكونفيتي أكتر."
 };
 /* ================================================================
    ENGINE — nothing below here needs editing.
@@ -970,11 +1137,11 @@ const CONFIG = {
   /* ---------------------------------------------------------------
      RENDER from CONFIG
      --------------------------------------------------------------- */
-  document.title = "Happy Birthday, " + CONFIG.name;
+  document.title = CONFIG.ui.docTitle;
   $("#gateName").textContent = CONFIG.name;
   $("#gateFootName").textContent = CONFIG.name;
   $("#gateFromName").textContent = CONFIG.from;
-  $("#gateArabic").textContent = "عيد ميلاد " + CONFIG.arabic.name;
+  $("#gateArabic").textContent = CONFIG.arabic.gate;
   $("#heroName").textContent = CONFIG.name;
   $("#heroArabic").textContent = CONFIG.arabic.hero;
   $("#heroSub").textContent = CONFIG.hero.sub;
@@ -989,8 +1156,8 @@ const CONFIG = {
   $("#finalArabic").textContent = CONFIG.arabic.finale;
   $("#finalLine").textContent = CONFIG.finale.line;
   $("#finalSign").textContent = CONFIG.finale.sign;
-  $("#finalDate").textContent = CONFIG.date.short + " · from your brother";
-  hintEl.innerHTML = "Hint: <em>" + esc(CONFIG.passcode.hint) + ".</em>";
+  $("#finalDate").textContent = CONFIG.date.short + CONFIG.ui.finalDateSuffix;
+  hintEl.innerHTML = esc(CONFIG.ui.hintPrefix) + "<em>" + esc(CONFIG.passcode.hint) + "</em>";
 
   /* letter */
   $("#letterBody").innerHTML = CONFIG.letter.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
@@ -1002,12 +1169,12 @@ const CONFIG = {
 
   /* reasons */
   $("#reasonsGrid").innerHTML = CONFIG.reasons.map(function (r, i) {
-    return '<button class="reason reveal" type="button" aria-pressed="false" aria-label="Reason ' + (i + 1) + ': ' + esc(r.trait) + '">' +
+    return '<button class="reason reveal" type="button" aria-pressed="false" aria-label="' + esc(CONFIG.ui.reasonAria) + (i + 1) + ': ' + esc(r.trait) + '">' +
       '<span class="r-in">' +
         '<span class="r-front">' +
           '<span class="r-num">' + ("0" + (i + 1)).slice(-2) + '</span>' +
           '<span class="r-trait">' + esc(r.trait) + '</span>' +
-          '<span class="r-tap">tap to open</span>' +
+          '<span class="r-tap">' + esc(CONFIG.ui.rTap) + '</span>' +
         '</span>' +
         '<span class="r-back"><span class="r-mark">' + ("0" + (i + 1)).slice(-2) + '</span><p>' + esc(r.line) + '</p></span>' +
       '</span>' +
@@ -1019,11 +1186,11 @@ const CONFIG = {
     return '<article class="ow reveal" data-i="' + i + '">' +
       '<button class="ow-btn" type="button" aria-expanded="false" aria-controls="ow-note-' + i + '">' +
         '<span class="ow-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.6 7.2L12 13l8.4-5.8"/></svg></span>' +
-        '<span><span class="ow-kicker">Open when</span><span class="ow-title">' + esc(o.title) + '</span></span>' +
+        '<span><span class="ow-kicker">' + esc(CONFIG.ui.owKicker) + '</span><span class="ow-title">' + esc(o.title) + '</span></span>' +
         '<span class="ow-plus" aria-hidden="true"></span>' +
       '</button>' +
       '<div class="ow-note" id="ow-note-' + i + '"><div class="ow-note-in"><p>' + esc(o.note) + '</p>' +
-        '<span class="ow-sig">from your brother, ' + esc(CONFIG.from) + '</span></div></div>' +
+        '<span class="ow-sig">' + esc(CONFIG.ui.owSig) + ' ' + esc(CONFIG.from) + '</span></div></div>' +
     '</article>';
   }).join("");
 
@@ -1042,7 +1209,7 @@ const CONFIG = {
   $("#starfield").insertAdjacentHTML("beforeend", CONFIG.wishes.map(function (w, i) {
     var p = STAR_POS[i % STAR_POS.length];
     return '<button class="star-btn" type="button" data-i="' + i + '" aria-expanded="false" ' +
-      'aria-label="Wish ' + (i + 1) + '" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * .3) + 's">' +
+      'aria-label="' + esc(CONFIG.ui.wishKicker) + ' ' + (i + 1) + '" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + (i * .3) + 's">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true" style="animation-delay:' + (i * .45).toFixed(2) + 's"><use href="#i-star"/></svg></button>';
   }).join(""));
 
@@ -1058,7 +1225,7 @@ const CONFIG = {
   $("#giftTitle").textContent = CONFIG.gift.title;
   $("#coupons").innerHTML = CONFIG.gift.coupons.map(function (c, i) {
     return '<div class="coupon"><b>' + esc(c.name) + '</b><span>' + esc(c.detail) + '</span>' +
-      '<span class="cn">Nº ' + ("0" + (i + 1)).slice(-2) + '</span></div>';
+      '<span class="cn">' + esc(CONFIG.ui.couponNum) + ' ' + ("0" + (i + 1)).slice(-2) + '</span></div>';
   }).join("");
   $("#giftFoot").textContent = CONFIG.gift.foot;
 
@@ -1325,7 +1492,7 @@ const CONFIG = {
     function tuneStart() {
       try {
         if (!tune) tune = initTune();
-        if (!tune) { stateEl.textContent = "audio unavailable"; return false; }
+        if (!tune) { stateEl.textContent = CONFIG.ui.audioOff; return false; }
         if (tune.ctx.state === "suspended") tune.ctx.resume();
         tune.master.gain.cancelScheduledValues(tune.ctx.currentTime);
         tune.master.gain.setTargetAtTime(muted ? 0 : level * 0.3, tune.ctx.currentTime, 0.6);
@@ -1355,6 +1522,32 @@ const CONFIG = {
     }
     function setState(txt) { stateEl.textContent = txt; }
 
+    /* ---- الكلمات: سطر بيتغيّر مع اللحن ---------------------------- */
+    var LY = (CONFIG.lyrics && CONFIG.lyrics.length) ? CONFIG.lyrics : [""];
+    var lyIdx = 0, lyTimer = 0;
+    var lyTxt = $("#heroLyric .l-txt"), lyBar = $("#mLyric");
+    function showLyric(i) {
+      var s = LY[i % LY.length];
+      if (lyTxt) lyTxt.textContent = s;
+      if (lyBar) lyBar.textContent = s;
+      var host = $("#heroLyric");
+      if (host && !reduceMotion) {
+        host.classList.remove("flip");
+        void host.offsetWidth;
+        host.classList.add("flip");
+      }
+    }
+    function lyricStart() {
+      lyricStop();
+      showLyric(lyIdx);
+      lyTimer = setInterval(function () {
+        lyIdx = (lyIdx + 1) % LY.length;
+        showLyric(lyIdx);
+      }, CONFIG.song.lyricEvery || 2400);
+    }
+    function lyricStop() { if (lyTimer) { clearInterval(lyTimer); lyTimer = 0; } }
+    showLyric(0);
+
     function filePlay() {
       return audio.play().then(function () { return true; }).catch(function () { return false; });
     }
@@ -1363,15 +1556,16 @@ const CONFIG = {
       bar.classList.add("show");
       bar.setAttribute("aria-hidden", "false");
       playing = true;
+      lyricStart();
       setIcon(true);
       filePlay().then(function (ok) {
         if (ok) {
-          mode = "file"; tuneStop(); setState("playing");
+          mode = "file"; tuneStop(); setState(CONFIG.ui.playing);
           bar.classList.remove("attention");
         } else {
           mode = "tune";
           var ok2 = tuneStart();
-          setState(ok2 ? "oriental birthday tune" : "tap to try again");
+          setState(ok2 ? CONFIG.ui.tuneName : CONFIG.ui.tapAgain);
           if (!ok2) bar.classList.add("attention");
         }
       });
@@ -1379,7 +1573,7 @@ const CONFIG = {
 
     function pause() {
       playing = false;
-      audio.pause(); tuneStop(); setIcon(false); setState("paused");
+      audio.pause(); tuneStop(); lyricStop(); setIcon(false); setState(CONFIG.ui.paused);
     }
 
     function toggle() {
@@ -1387,17 +1581,17 @@ const CONFIG = {
       if (mode === "file") {
         playing = true;
         filePlay().then(function (ok) {
-          if (ok) { setIcon(true); setState("playing"); }
-          else { mode = "tune"; tuneStart(); setIcon(true); setState("oriental birthday tune"); }
+          if (ok) { setIcon(true); setState(CONFIG.ui.playing); }
+          else { mode = "tune"; tuneStart(); setIcon(true); setState(CONFIG.ui.tuneName); }
         });
       } else { start(); }
     }
 
     audio.addEventListener("playing", function () {
-      if (playing && mode !== "file") { mode = "file"; tuneStop(); setState("playing"); }
+      if (playing && mode !== "file") { mode = "file"; tuneStop(); setState(CONFIG.ui.playing); }
     });
     audio.addEventListener("error", function () {
-      if (playing && mode === "file") { mode = "tune"; tuneStart(); setState("oriental birthday tune"); }
+      if (playing && mode === "file") { mode = "tune"; tuneStart(); setState(CONFIG.ui.tuneName); }
     });
 
     playBtn.addEventListener("click", toggle);
@@ -1405,7 +1599,7 @@ const CONFIG = {
       muted = !muted;
       audio.muted = muted;
       muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
-      muteBtn.setAttribute("aria-label", muted ? "Unmute" : "Mute");
+      muteBtn.setAttribute("aria-label", muted ? CONFIG.ui.unmute : CONFIG.ui.mute);
       muteIcon.innerHTML = muted ? ICON_OFF : ICON_ON;
       if (tune) tune.master.gain.setTargetAtTime(muted ? 0 : level * 0.3, tune.ctx.currentTime, 0.15);
     });
@@ -1562,14 +1756,14 @@ const CONFIG = {
         stars.forEach(function (s) { s.setAttribute("aria-expanded", "false"); });
         star.setAttribute("aria-expanded", "true");
         openIdx = i;
-        kicker.textContent = "Wish " + (i + 1);
+        kicker.textContent = CONFIG.ui.wishKicker + " " + (i + 1);
         text.textContent = CONFIG.wishes[i];
         card.classList.add("show");
         if (!opened[i]) {
           opened[i] = 1;
           var n = Object.keys(opened).length;
-          countEl.textContent = n + " / " + CONFIG.wishes.length + " opened";
-          if (n === CONFIG.wishes.length) countEl.textContent = "all " + n + " opened ✦";
+          countEl.textContent = CONFIG.ui.wishCount(n, CONFIG.wishes.length);
+          if (n === CONFIG.wishes.length) countEl.textContent = CONFIG.ui.wishAll(n);
         }
         FX.at(star, 16, { power: 6 });
       });
@@ -1587,11 +1781,58 @@ const CONFIG = {
     var cakeEl = $("#cakeEl"), gift = $("#gift"), micNote = $("#micNote");
     var blown = false;
 
+    /* ---- الأمنية بتتكتب وتتحفظ على جهازها ------------------------- */
+    var wishInput = $("#wishInput"), wishNote = $("#wishNote"), blowBtn = $("#blowBtn"), micBtn = $("#micBtn");
+    var WKEY = "sara-birthday-wish";
+    function readWish() { try { return localStorage.getItem(WKEY) || ""; } catch (e) { return ""; } }
+    function storeWish(v) { try { localStorage.setItem(WKEY, v); } catch (e) {} }
+    function syncWish() {
+      var v = wishInput.value.replace(/\s+/g, " ").trim();
+      var has = v.length > 0;
+      blowBtn.disabled = !has;
+      micBtn.disabled = !has;
+      blowBtn.textContent = has ? CONFIG.ui.blowBtn : CONFIG.ui.wishFirst;
+      wishNote.textContent = has ? CONFIG.ui.wishSaved : CONFIG.ui.wishHint;
+      wishNote.classList.toggle("saved", has);
+      if (has) storeWish(v);
+    }
+    /* ---- تبعتها لعمر على واتساب، أو تنسخها ----------------------- */
+    var waBtn = $("#waBtn"), copyBtn = $("#copyBtn"), wishSend = $("#wishSend"), copyNote = $("#copyNote");
+    var WA_NUMBER = "201027560860";
+    function currentWish() { return wishInput.value.replace(/\s+/g, " ").trim(); }
+    function refreshSend() {
+      var v = currentWish();
+      if (!v) { wishSend.hidden = true; copyNote.textContent = ""; return; }
+      wishSend.hidden = false;
+      waBtn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(CONFIG.ui.waIntro + v);
+    }
+    function copyDone() { copyNote.textContent = CONFIG.ui.copied; }
+    function copyFail() { copyNote.textContent = CONFIG.ui.copyFail; }
+    copyBtn.addEventListener("click", function () {
+      var v = currentWish();
+      if (!v) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(copyDone, function () { legacyCopy(); });
+      } else { legacyCopy(); }
+    });
+    function legacyCopy() {
+      try {
+        wishInput.focus(); wishInput.select();
+        var ok = document.execCommand("copy");
+        if (ok) copyDone(); else copyFail();
+      } catch (e) { copyFail(); }
+    }
+    wishInput.value = readWish();
+    wishInput.addEventListener("input", function () { syncWish(); refreshSend(); });
+    syncWish();
+    refreshSend();
+
     function blowOut() {
       if (blown) return;
       blown = true;
       cakeEl.classList.add("out");
-      micNote.textContent = "Wish made. Keep it somewhere safe.";
+      micNote.textContent = CONFIG.ui.micWish;
+      if (wishInput.value.trim()) micNote.textContent = CONFIG.ui.micWish + " " + wishInput.value.trim();
       var r = cakeEl.getBoundingClientRect();
       FX.burst(r.left + r.width / 2, r.top + 30, 90, { power: 11 });
       floatUp(r.left + r.width / 2, r.top + 60, 14, ["♥", "✦", "✧"]);
@@ -1607,10 +1848,10 @@ const CONFIG = {
     $("#micBtn").addEventListener("click", function () {
       if (blown) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        micNote.textContent = "This browser won't share the mic. Use the button instead.";
+        micNote.textContent = CONFIG.ui.micNo;
         return;
       }
-      micNote.textContent = "Listening… take a breath and blow.";
+      micNote.textContent = CONFIG.ui.micListen;
       navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
         var AC = window.AudioContext || window.webkitAudioContext;
         var ctx = new AC();
@@ -1634,11 +1875,11 @@ const CONFIG = {
             clearInterval(tick);
             stream.getTracks().forEach(function (t) { t.stop(); });
             ctx.close();
-            micNote.textContent = "I didn't hear it. Try again, or use the button.";
+            micNote.textContent = CONFIG.ui.micAgain;
           }
         }, 90);
       }).catch(function () {
-        micNote.textContent = "The mic needs the published link and your permission. Use the button instead.";
+        micNote.textContent = CONFIG.ui.micBlocked;
       });
     });
   })();
