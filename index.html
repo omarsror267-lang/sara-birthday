@@ -593,7 +593,7 @@ h2{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12}
     <div class="hero-halo b"></div>
     <div class="hero-halo c"></div>
     <div class="hero-inner">
-      <p class="eyebrow">21 January <span class="dot">·</span> worth celebrating</p>
+      <p class="eyebrow"><span id="dateLong">21 January</span> <span class="dot">·</span> worth celebrating</p>
       <h1>Happy Birthday,<span class="line-2" id="heroName">Sara</span></h1>
       <p class="hero-sub">For my friend who quietly became my sister. The one who never made me feel like a guest in her life.</p>
       <div class="hero-date"><i></i> One whole year of you <i></i></div>
@@ -616,7 +616,7 @@ h2{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12}
             <div class="from">always yours,</div>
             <div class="name" id="signName">Omar</div>
           </div>
-          <span class="hero-date" style="margin:0"><i></i> 21 · 01</span>
+          <span class="hero-date" style="margin:0"><i></i> <span id="dateShort">21 · 01</span></span>
         </div>
       </article>
     </div>
@@ -711,7 +711,7 @@ h2{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12}
   <footer class="foot">
     <div class="heart">♥</div>
     <p id="footLine">Built for you, with a lot of love and a little too much confetti.</p>
-    <p class="tiny">21 · 01 · for Sara</p>
+    <p class="tiny"><span id="dateShort2">21 · 01</span> · for <span id="footName">Sara</span></p>
   </footer>
 </div>
 
@@ -745,6 +745,7 @@ const CONFIG = {
   /* who this is for, and who it's from */
   name: "Sara",
   from: "Omar",
+  date: { long: "21 January", short: "21 · 01" },   // shown in the header, the letter and the footer
 
   /* the gate */
   passcode: {
@@ -853,6 +854,11 @@ const CONFIG = {
   $("#gateFootName").textContent = CONFIG.name;
   $("#heroName").textContent = CONFIG.name;
   $("#signName").textContent = CONFIG.from;
+  ["#dateLong", "#dateShort", "#dateShort2"].forEach(function (sel) {
+    var el = $(sel);
+    if (el) el.textContent = sel === "#dateLong" ? CONFIG.date.long : CONFIG.date.short;
+  });
+  $("#footName").textContent = CONFIG.name;
   $("#mTitle").textContent = CONFIG.song.title;
   $("#footLine").textContent = CONFIG.footerLine;
   hintEl.innerHTML = "Hint: <em>" + esc(CONFIG.passcode.hint) + ".</em>";
