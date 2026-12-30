@@ -604,6 +604,19 @@ h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
 .tl-rail{align-items:start}
 .hero-title .swash{color:var(--gold);opacity:.8}
 .scroll-cue{bottom:5.6rem}
+/* ---------- الأمنية المشتركة ---------- */
+.ww-public{display:flex;gap:.5rem;align-items:flex-start;margin:.1rem 0 .85rem;padding:.65rem .85rem;
+  border-radius:12px;background:rgba(192,129,135,.13);border:1px solid rgba(192,129,135,.38);
+  color:var(--rose-ink);font-size:.95rem;font-weight:700;line-height:1.8}
+.wpp-ico{color:var(--gold-deep);font-size:.85em;margin-top:.3em}
+.wish-wall{max-width:780px;margin:clamp(2rem,5vw,3rem) auto 0;text-align:start}
+.wall-title{font-family:var(--serif);font-size:clamp(1.2rem,3vw,1.55rem);color:var(--rose-ink);margin:0 0 .4rem}
+.wall-note{color:var(--ink-soft);font-size:.86rem;margin:0}
+.wish-list{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.6rem}
+.wish-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.8rem 1rem;border-radius:12px;
+  background:rgba(255,252,246,.88);border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.wl-star{color:var(--gold);font-size:.8em;margin-top:.4em;flex:none}
+.wl-text{font-size:.96rem;line-height:1.9;color:#4A3A36;word-break:break-word}
 
 </style>
 </head>
@@ -691,7 +704,7 @@ h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
       <p class="arabic hero-ar" id="heroArabic"></p>
       <h1 class="hero-title">
         <span class="l1">عيد ميلاد سعيد،</span>
-        <span class="l2" id="heroName">Sara</span>
+        <span class="l2" id="heroName">سارة</span>
         <svg class="swash" viewBox="0 0 220 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
           <path d="M10 8c30-6 66-6 96-2"/><path d="M210 8c-30-6-66-6-96-2"/>
           <path d="M110 3.4l2.2 3.2-2.2 3.2-2.2-3.2z" fill="currentColor" stroke="none"/>
@@ -726,7 +739,7 @@ h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
         <div class="sign">
           <div>
             <div class="from">دايمًا في ضهرك،</div>
-            <div class="name" id="signName">Omar</div>
+            <div class="name" id="signName">عمر</div>
           </div>
           <span class="date-mini" id="signDate">21 · 01</span>
         </div>
@@ -800,6 +813,11 @@ h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
         </div>
         <p class="sf-hint" id="sfHint">دوسي على نجمة</p>
       </div>
+      <div class="wish-wall reveal d2">
+        <h3 class="wall-title">أمنيات اللي زاروا</h3>
+        <p class="wall-note" id="wallNote">…</p>
+        <ul class="wish-list" id="wishList"></ul>
+      </div>
     </div>
   </section>
 
@@ -827,11 +845,13 @@ h3{font-size:clamp(1.15rem,2.6vw,1.45rem)}
       </div>
       <div class="wish-write reveal d1">
         <label class="ww-label" for="wishInput" id="wishLabel">اكتبي أمنيتك هنا…</label>
+        <p class="ww-public" id="wishPublic"><span class="wpp-ico" aria-hidden="true">✦</span>أمنيتك هتتحفظ على الموقع وهتظهر لكل اللي يفتحه.</p>
         <textarea id="wishInput" rows="3" maxlength="260" placeholder="أنا نفسي في…"
-                  aria-describedby="wishNote"></textarea>
+                  aria-describedby="wishPublic wishNote"></textarea>
         <p class="ww-note" id="wishNote" role="status" aria-live="polite">اكتبي أمنيتك الأول، وبعدها الشمعاية تستنى منك.</p>
         <div class="wish-send" id="wishSend" hidden>
-          <a class="btn btn-primary btn-sm" id="waBtn" href="#" target="_blank" rel="noopener">ابعتيها لعمر على واتساب</a>
+          <button class="btn btn-primary btn-sm" id="pubBtn" type="button">احفظي أمنيتك على الموقع</button>
+          <a class="btn btn-ghost btn-sm" id="waBtn" href="#" target="_blank" rel="noopener">ابعتيها لعمر على واتساب</a>
           <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">انسخيها</button>
         </div>
         <p class="ww-note wish-send-note" id="sendNote">الزرار ده اختياري: لو دُستِ عليه بيفتح واتساب برسالة جاهزة، ولو مسّتِش مفيش حاجة بتتبعت. أمنيتك بتفضل على جهازك.</p>
@@ -956,6 +976,12 @@ const CONFIG = {
     "كل سنة وإنتِ طيبة يا أختي اللي اخترتها"
   ],
 
+  /* مخزن الأمنيات المشترك: بيقرأه كل اللي بيفتح الموقع */
+  wishStore: {
+    url: "https://api.restful-api.dev/objects/ff808181a2289a8e01a2c7291ba93c13",
+    name: "sara-birthday-wishes"
+  },
+
   /* نصوص الواجهة كلها */
   ui: {
     docTitle: "عيد ميلاد سعيد يا سارة",
@@ -965,15 +991,22 @@ const CONFIG = {
     owKicker: "افتحي لما",
     owSig: "من أخوك،",
     wishKicker: "أمنية",
-    wishCount: function (n, total) { return "اتفتح " + n + " من " + total; },
-    wishAll: function (n) { return "كل الأمنيات اتفتحت ✦"; },
+    wishCount: function (n, total) { return n + " / " + total; },
+    wishAll: function (n) { return "كل الأمنيات ✦"; },
     couponNum: "رقم",
     blowBtn: "اطفي الشمعاية",
     wishFirst: "اكتبي أمنيتك الأول",
     wishLabel: "اكتبي أمنيتك هنا…",
     wishPlaceholder: "أنا نفسي في…",
     wishHint: "اكتبي أمنيتك الأول، وبعدها الشمعاية تستنى منك.",
-    wishSaved: "أمنيتك محفوظة على جهازك، وترجعي تلاقيها كل مرة تفتحي الصفحة.",
+    wishSavedLocal: "أمنيتك على جهازك، دوسي على الزرار تحت تحفظيها على الموقع.",
+    wishSaved: "أمنيتك محفوظة على الموقع، وبتظهر تحت في أمنيات اللي زاروا.",
+    wishPublic: "أمنيتك هتتحفظ على الموقع وهتظهر لكل اللي يفتحه.",
+    wishLocal: "الموقع مش مستجيب دلوقتي، فأمنيتك اتحفظت على جهازك وبس.",
+    wishListTitle: "أمنيات اللي زاروا",
+    wishListEmpty: "لسه مفيش أمنيات هنا. خليكي أول واحدة.",
+    wishListError: "مش قادرين نحمّل أمنيات الناس دلوقتي.",
+    publishBtn: "احفظي أمنيتك على الموقع",
     sendWish: "ابعتيها لعمر على واتساب",
     copyWish: "انسخيها",
     sendNote: "الزرار ده اختياري: لو دُستِ عليه بيفتح واتساب برسالة جاهزة، ولو مسّتِش مفيش حاجة بتتبعت. أمنيتك بتفضل على جهازك.",
@@ -1004,19 +1037,19 @@ const CONFIG = {
   },
 
   hero: {
-    sub: "للصاحبة اللي بقت أهل. اللي معاها مفيش غربة."
+    sub: "طيبة من غير ما تحس، وضحكتها بتعدّي، وبتقف جنب اللي بتحبهم لآخر نفس."
   },
 
   /* الجواب — كل سطر فقرة. الـ em مسموح. */
   letter: [
-    "بدأت الجواب ده تسع مرات ومسحته في كل مرة، لأن مفيش طريقة سهلة أقول بيها اللي جوايا. فخلّيني أقولها على المكشوف: إنتِ أختي. مش بالدم، ولا بورقة رسمية. بس بكل يوم عادي من سنين عدّت وإنتِ اخترتي تفضلي.",
-    "الناس بتتكلم عن العيلة كإنها حاجة بتتولد معاك. إنتِ دليلي إنها بتتبني. اتنين مكانوش مدينين لبعض بحاجة، وكل يوم بيقولوا تاني: إحنا هنا.",
-    "شكرًا على الوفاء. وقفتِ جنبي في أيام أنا نفسي مكنتش سهل أقف جنبها، وعمرك ما خليتِيني أحس إني جميلك. عمرك ما طلبتِ مني أشرح نفسي عشان أستحق مكاني. ده مش موجود كتير.",
-    "شكرًا على الضحك. الضحك اللي بنبقى فيه مش قادرين نتكلم ولا نتنفس، وحد من الأوضة التانية يسأل: إنتوا كويسين؟ الدقايق دي هي اللي بحتفظ بيها لما اليوم يبقى وحش.",
-    "شكرًا على السهر. على الكلام بعد نص الليل اللي مبيحلش حاجة وبيقول كل حاجة. على الأسرار اللي عمرها ما طلعت من البيت. دي ساعات محدش شايفها، وأنا مش بنساها.",
-    "وأكتر من كل ده، شكرًا على قوتك. شفتك شايلة حاجات محدش شافها، وبرضه بتقفي لكل الناس بقلبك كله. في الأيام اللي مش شايفة فيها نفسك، استلفي عينيّ دقيقة. إنتِ أقوى واحدة أعرفها.",
-    "فالنهارده مش عيد ميلادك بس. ده يوم الدنيا جابت فيه اللي وسّعت حياتي، وضحّكتها، وقلّلت وحشتها كتير. يا رب السنة دي تكون رقيقة معاك، ومليانة دوشة حلوة.",
-    "كل سنة وإنتِ طيبة يا <em>سارة</em>. نفس المكان على الترابيزة، ونفس الوعد، كل سنة."
+    "في ناس بيعرفوك من أول كلمة، وإنتِ من الناس دي. أول مرة اتكلمنا حسّيت إن قدامي واحدة بتسمع بجد، مش مستنية دورها عشان تتكلم. اللي بيعمل كده قليل، وأنا لاحظته من يومها.",
+    "طيبتك مش طيبة بتتعرض. بتعملي الحاجة وبتمشي، ومن غير ما تفكّري حد إنك عملتِها. ساعدتِ ناس ميعرفوكيش، وسمعتِ ناس مكانش ليهم حد، وعمرك ما استخدمتِ ده عشان تحكي عن نفسك.",
+    "وضحكتك حاجة تانية خالص. بتضحكي بجسمك كله، وبصوت عالي، وفي نص الكلام كمان. أنا شفت أوضة كاملة بتتغير لما تدخلي، لأن فيها حد ضحكه حقيقي.",
+    "وإنتِ بتسمعي من غير حكم. محدش بيحكيلك حاجة ويطلع منها محاسب. بتسمعي، وبتسألي السؤال الصح، وبعدين بتقولي اللي عندك بصراحة من غير ما تجرحي. اللي يعرفك بيحكيلك كل حاجة، وده مش حظ.",
+    "وعندك قوة غريبة، وهي هادية. بتشيلِ اللي بيشيل الناس، وبتكمّلي يومك، وبتسألي غيرك إنتَ عامل إيه. شفتك في أيام صعبة وإنتِ لسه واقفة، ولسه بتضحكي، ولسه بتساعدي. القوة دي مش بتتباع.",
+    "وبتقفي جنب اللي بتحبيهم بجد. مش بكلام ولا بشعارات: بإنك تكوني موجودة، وبإنك تدافعي عنهم وهم مش موجودين، وبإنك تفتكري تفاصيل محدش فاكرها. ده اللي بيعمله الأخ، مش أي حد.",
+    "وأنا شخصيًا، حياتي بقت أخف من ساعة ما عرفتك. في ناس بتحس إنهم بياخدوا منك طاقة، وإنتِ عكس ده بالظبط. بتدخلي الأوضة فتبقى أحسن، وبتتكلمي فأنا بحس إني مش لوحدي.",
+    "فكل سنة وإنتِ طيبة يا <em>سارة</em>. وكل سنة وإنتِ زي ما إنتِ: طيبة من غير ما تحسبي، وقوية من غير ما تتكلمي، وبتضحكي بصوت عالي في وسط كل حاجة."
   ],
 
   /* الشريط المتحرك تحت الهيرو */
@@ -1029,34 +1062,34 @@ const CONFIG = {
 
   /* كروت الأسباب */
   reasons: [
-    { trait: "وفية لآخر نفس", line: "عمرك ما خليتِيني أقدّم طلب عشان يبقى ليّا مكان في حياتك. المكان موجود، كل يوم، من غير شروط ولا فواتير." },
-    { trait: "ضحكة بتصلّح اليوم", line: "بتضحكي بجسمك كله، وكل اللي في الأوضة بيبقى شوية أشجع بسببك." },
-    { trait: "اللي بتسمع بعد نص الليل", line: "بتردي. كل مرة. حتى في الليالي اللي إنتِ اللي محتاجة تنامي فيها." },
-    { trait: "أقوى من غير ما تحس", line: "شايلة الحِمل التقيل من غير ما تحوّليه لسلاح. ومش واخدة بالك إنك بتعملي كده." },
-    { trait: "بيت على هيئة إنسان", line: "في ناس بتبقى مكان. وإنتِ المكان اللي برجع له، مهما غبت." },
-    { trait: "من غير أي حكم", line: "حكيتلك أسوأ حاجة فيّ، ورجّعتيها لي بطيبة بدل ما تحاسبيني." },
-    { trait: "أسد في الدفاع", line: "كنتِ هتخانقي أوضة كاملة عشان اللي بتحبيهم، وعمرك ما ذكرتِها بعدها." },
-    { trait: "اللي بتحضر", line: "مش بكلام. بحضور. بتوصلِ، واليوم بيبقى محتمل من غير ما تعرفي إزاي." }
+    { trait: "طيبة من غير حساب", line: "بتساعدي وتمشي، من غير ما تفكّري حد. الطيبة عندك مش عرض، هي طبع." },
+    { trait: "ضحكة بتعدّي اليوم", line: "بتضحكي بجسمك كله وبصوت عالي، والأوضة كلها بتبقى أخف لما تدخلي." },
+    { trait: "بتسمعي من غير حكم", line: "محدش بيحكيلك حاجة ويطلع محاسب. بتسمعي، وتسألي السؤال الصح، وبعدين تقولي رأيك من غير ما تجرحي." },
+    { trait: "قوية وهي هادية", line: "شايلة حاجات تقيلة وساكتة، ولسه بتسألي غيرك إنتَ عامل إيه. القوة عندك مش صوت عالي." },
+    { trait: "بتقفي جنب اللي بتحبيهم", line: "بتدافعي عنهم وهم مش موجودين، وبتفتكري تفاصيل محدش فاكرها، وعمرك ما بتحكي بعدها." },
+    { trait: "صبر مش منّان", line: "بتستحملي وبتستني، من غير ما تخلي حد يحس إنه تقيل عليك. الصبر ده مش ضعف، ده أصل." },
+    { trait: "بتدخلي الأوضة فتبقى أحسن", line: "في ناس بتاخد طاقة، وإنتِ بتديها. حد يعدي عليكِ يومه بيتظبط، وده حقيقي مش مجاملة." },
+    { trait: "واضحة من غير قسوة", line: "بتقولي الحق حتى لو مش حلو، بس بطريقة تخلي اللي قدامك يسمع مش يدافع. ده مش سهل." }
   ],
 
   /* جوابات «افتحي لما» */
   openWhen: [
     { title: "لما تكوني محتاجة تضحكي",
-      note: "فاكرة الليلة اللي حاولنا نطبخ وفجّرنا جهاز الإنذار؟ ضحكتِ لدرجة إنك وقعتِ الحلة، وقعدنا ناكل كورن فليكس على أرضية المطبخ بعد نص الليل. الحكاية كلها في ليلة واحدة. لو النهارده تقيل، تعاليلي. أنا الكورن فليكس." },
+      note: "فاكرة ضحكتك اللي بتخلي الواقف يسأل: إنتوا كويسين؟ دي مش ضحكة عادية، دي حاجة بتعدّي على اللي سامعها. لو النهارده تقيل، افتكري إن في ناس بتضحك عشانك، وأنا أولهم." },
     { title: "لما تشكّي في نفسك",
-      note: "إنتِ عدّيتي مية في المية من الأيام اللي كنتِ متأكدة إنك مش هتقدري عليها. مش متأخرة، ومش كتير، ومش إنتِ المشكلة. إنتِ بس تعبانة. ارتاحي، وبعدين ارجعي تلمعي. أنا هنا ماسك السلم." },
+      note: "إنتِ من أكتر الناس اللي شفتهم بيكمّلوا. الأيام اللي شكيتِ فيها في نفسك عدّت، وإنتِ عدّيتِها. مش لازم تبقى واثقة كل يوم، محتاجة بس تفتكري إنك عدّيتِ قبل كده." },
     { title: "لأمنية عيد ميلادك",
-      note: "أمنيتي ليكي: سنة تاخدي فيها نفس عميق. شغل يحترمك، وناس تختارك بصوت عالي، ورحلة واحدة على الأقل نخطط لها ونروحها بجد. ولو السنة بقت دوشة، كلميني. أنا برد." },
-    { title: "لما وحشتك سهرتنا",
-      note: "الساعة اتنين الصبح في حتة في الدنيا وأنا صاحي. أي حاجة كنتِ هتكتبيها وتمسحيها، ابعتيها. مفيش داعي لمقدمة ولا شرح ولا «آسفة إني بزعجك». عمرك ما كنتِ زعجة. إنتِ المكالمة اللي بعمرها برد." },
-    { title: "لما تنسي إنك قوية",
-      note: "عُدّي الحاجات اللي كنتِ متأكدة إنك مش هتعمليها وعملتِيها. القايمة طويلة ولسه مخلصتش. القوة مش إنك متتكسريش أبدًا. القوة إنك كل مرة ترجّعي نفسك، وتبقى لسه طيبة مع الناس." },
-    { title: "للمغامرة الجاية",
-      note: "قريب: عربية، وبلاي ليست وحشة هنختلف عليها الاتنين، ومن غير خطة بعد الغدا. أنا واخد الكرسي اللي جنب الشباك ووصلة الصوت. سافري خفيف. رايحين مكان يستحق حكاية." },
+      note: "اللي بيعرفك بيلاحظ حاجتين: طيبتك وصبرك، وإزاي بتسمعي لحد آخر الكلام. أمنيتي إنك تشوفي نفسك زي ما إحنا بنشوفك، ولو مرة واحدة بس." },
     { title: "لما تحسي إنك لوحدك وسط ناس",
-      note: "مسموح تحسي كده، ومسموح تقوليها لي بصوت عالي من غير ما تخففيها. رسالة واحدة. وأنا اللي هرد بحاجة سخيفة ودافية، والأوضة تصغر." },
-    { title: "لما تكوني محتاجة تسمعي إنك مش كتير",
-      note: "إنتِ مش كتير. إنتِ المقدار الصح، للناس الصح. أي حد خلاكِ تحسي إنك واخدة مساحة أكبر من حقك كان واقف في الأوضة الغلط. أنا الأوضة. اتفضلي." }
+      note: "إنتِ النوع اللي بيسمع كل الناس وبيحكي حاجة قليلة عن نفسه. ده بيخلي ناس كتير تحبك، وبيسيبك ساعات لوحدك. لو حسيتِ كده، متحسيش إنك تقيلة. اتكلمي، إنتِ سهل تتسمعي." },
+    { title: "لما تنسي إنك قوية",
+      note: "فاكرة السنة اللي شيلتِ فيها كل حاجة لوحدك وسألتي غيرك إنتَ عامل إيه؟ ده اللي إنتِ. القوة عندك مش صوت عالي، قوة ساكتة، وبيلاحظها كل اللي قريب منك." },
+    { title: "لما حد يقلل منك",
+      note: "إنتِ مش ناقصة. اللي بيحاول يصغّرك بيقيسك بمقياسه. إنتِ أوسع من كده بكتير، وده مش رأي، ده اللي شايفه كل الناس اللي عرفوكِ بجد." },
+    { title: "لما تكوني عايزة تعملي حاجة جديدة",
+      note: "إنتِ أشجع مما بتفتكري. كل مرة دخلتِ حاجة جديدة عملتِها أحسن من المتوقع، وبعدين قلتي: دي كانت سهلة. متخافيش. اعتبريها سهلة من الأول." },
+    { title: "لما تحتاجي تفتكري إن في حد فاهمك",
+      note: "أنا شفتك من غير ما تحكي، وعرفت من صوتك لما بتضايقي. مش لازم تشرحي. ابعتِ حرف وأنا فاهم. ده اللي بينا، وده اللي عمره ما اتغير." }
   ],
 
   /* خريطة السنين */
@@ -1089,9 +1122,9 @@ const CONFIG = {
 
   /* الوعود */
   promises: [
-    { title: "أنا برد", line: "أي ساعة، أي مزاج، وأنا في أي حاجة. مش محتاجة سبب حلو، وعمرك مش محتاجة تعتذري الأول." },
-    { title: "أقولك الحقيقة", line: "بطيبة، ومن غير ما أسيبك تدخلي حاجة وإنتِ مغمّضة. بتاخدي النسخة الصادقة، دايمًا، حتى لو مش اللي بتحبي تسمعيه." },
-    { title: "مش محتاجة تقدّمي", line: "مفيش حاجة تثبتيها، ومفيش حاجة تستحقيها، ومفيش نسخة منك محتاج إنك تكونيها. اظهري زي ما إنتِ، واقعدي قد ما تحبي." }
+    { title: "طيبتك", line: "بتدي من غير ما تحسبي، وبتنسي إنك دِيتي. الطيبة عندك مش مجاملة، دي طبع بيطلع لوحده، وده أندر حاجة في الناس." },
+    { title: "صبرك", line: "بتستحملي الناس في وقت كان حد غيرك خرج من الأوضة. وبتفضلِ محترمة، وبتفضلِ تسألي. الصبر ده مش ضعف، ده قوة مربية." },
+    { title: "ضحكتك", line: "بتضحكي في الوقت اللي حد محتاج يسمع ضحك، من غير ما تحسبي. والناس بتاخد منك حاجة محتاجاها وتمشي أحسن." }
   ],
 
   /* الجزء المخبّي بعد الشمعاية */
@@ -1792,7 +1825,7 @@ const CONFIG = {
       blowBtn.disabled = !has;
       micBtn.disabled = !has;
       blowBtn.textContent = has ? CONFIG.ui.blowBtn : CONFIG.ui.wishFirst;
-      wishNote.textContent = has ? CONFIG.ui.wishSaved : CONFIG.ui.wishHint;
+      wishNote.textContent = has ? CONFIG.ui.wishSavedLocal : CONFIG.ui.wishHint;
       wishNote.classList.toggle("saved", has);
       if (has) storeWish(v);
     }
@@ -1822,6 +1855,58 @@ const CONFIG = {
         if (ok) copyDone(); else copyFail();
       } catch (e) { copyFail(); }
     }
+    /* ---- أمنيات مشتركة على الموقع (بتتقرأ وتتعرض للكل) ------------ */
+    var wallList = $("#wishList"), wallNote = $("#wallNote"), pubBtn = $("#pubBtn");
+    var published = "";
+    function renderWishes(arr) {
+      if (!wallList) return;
+      var items = (arr || []).filter(function (w) { return w && String(w.t || "").trim(); });
+      if (!items.length) { wallList.innerHTML = ""; wallNote.textContent = CONFIG.ui.wishListEmpty; return; }
+      wallNote.textContent = "";
+      wallList.innerHTML = items.slice().reverse().map(function (w) {
+        return '<li><span class="wl-star" aria-hidden="true">✦</span><span class="wl-text">' + esc(String(w.t).trim()) + '</span></li>';
+      }).join("");
+    }
+    function loadWishes() {
+      return fetch(CONFIG.wishStore.url, { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (o) { var a = (o && o.data && o.data.wishes) || []; renderWishes(a); return a; })
+        .catch(function () { if (wallNote) wallNote.textContent = CONFIG.ui.wishListError; return null; });
+    }
+    function publishWish() {
+      var v = currentWish();
+      if (!v) return Promise.resolve(false);
+      if (v === published) return Promise.resolve(true);
+      return fetch(CONFIG.wishStore.url, { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (o) {
+          var a = (o && o.data && o.data.wishes) || [];
+          var dup = a.some(function (w) { return w && String(w.t || "").trim() === v; });
+          if (!dup) {
+            a.push({ t: v, ts: Date.now() });
+            return fetch(CONFIG.wishStore.url, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name: CONFIG.wishStore.name, data: { wishes: a } })
+            }).then(function (r) { if (!r.ok) throw new Error("put"); return a; });
+          }
+          return a;
+        })
+        .then(function (a) {
+          published = v; storeWish(v); renderWishes(a);
+          wishNote.textContent = CONFIG.ui.wishSaved;
+          wishNote.classList.add("saved");
+          return true;
+        })
+        .catch(function () {
+          storeWish(v);
+          wishNote.textContent = CONFIG.ui.wishLocal;
+          return false;
+        });
+    }
+    if (pubBtn) pubBtn.addEventListener("click", function () { publishWish(); });
+    loadWishes();
+
     wishInput.value = readWish();
     wishInput.addEventListener("input", function () { syncWish(); refreshSend(); });
     syncWish();
@@ -1831,6 +1916,7 @@ const CONFIG = {
       if (blown) return;
       blown = true;
       cakeEl.classList.add("out");
+      publishWish();
       micNote.textContent = CONFIG.ui.micWish;
       if (wishInput.value.trim()) micNote.textContent = CONFIG.ui.micWish + " " + wishInput.value.trim();
       var r = cakeEl.getBoundingClientRect();
