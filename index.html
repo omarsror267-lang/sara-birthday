@@ -716,14 +716,14 @@ h2{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12}
 </div>
 
 <!-- ============================ MUSIC ============================ -->
-<div class="music" id="music" role="region" aria-label="Music player">
+<div class="music" id="music" role="region" aria-label="Music player" aria-hidden="true">
   <span class="m-pulse"></span>
-  <button class="m-play" id="mPlay" type="button" aria-label="Play or pause music" aria-pressed="true">
+  <button class="m-play" id="mPlay" type="button" aria-label="Play or pause music" aria-pressed="false">
     <svg id="mPlayIcon" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></svg>
   </button>
   <span class="m-meta">
     <span class="m-title" id="mTitle">Sara's Birthday Song</span>
-    <span class="m-state" id="mState">playing</span>
+    <span class="m-state" id="mState">ready</span>
   </span>
   <button class="m-mute" id="mMute" type="button" aria-label="Mute" aria-pressed="false">
     <svg id="mMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg>
@@ -1109,6 +1109,7 @@ const CONFIG = {
 
     function start() {
       bar.classList.add("show");
+      bar.setAttribute("aria-hidden", "false");
       playing = true;
       filePlay().then(function (ok) {
         if (ok) {
